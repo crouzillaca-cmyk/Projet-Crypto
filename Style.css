@@ -1,0 +1,51 @@
+body {
+    font-family: 'Inter', sans-serif;
+}
+.hero-bg {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://placehold.co/1920x1080/000000/FFFFFF?text=Crypto+Blockchain');
+    background-size: cover;
+    background-position: center;
+}
+/* Style pour la fenêtre modale */
+.modal-overlay {
+    transition: opacity 0.3s ease;
+}
+.modal-content {
+    transition: transform 0.3s ease;
+}
+/* Animation du spinner */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+.spinner {
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #22d3ee; /* cyan-400 */
+    animation: spin 1s linear infinite;
+}
+/* Styles pour la bannière de prix (Ticker) */
+.ticker-wrap {
+    width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+.ticker-move {
+    display: inline-flex;
+    white-space: nowrap;
+    animation: ticker 60s linear infinite;
+}
+.ticker-item {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 1.5rem; /* Réduction du padding */
+}
+@keyframes ticker {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%); /* On duplique le contenu pour un effet fluide */
+    }
+}
+.ticker-wrap:hover .ticker-move {
+    animation-play-state: paused;
+}
